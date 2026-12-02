@@ -30,9 +30,9 @@ class Ufo{
         glass.setAttribute("color","gray");
         this.obj.append(glass);
 
-        let sph = document.createElement("a-cylinder");
+        let sph = document.createElement("a-sphere");
         sph.setAttribute("position", "0 0.48 0");
-        sph.setAttribute("radius","0.65");
+        sph.setAttribute("radius","0.75");
         sph.setAttribute("height","0.8");
         sph.setAttribute("color","teal");
         sph.setAttribute("opacity","0.65");
