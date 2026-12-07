@@ -11,6 +11,8 @@ let time_text, balls = [], t = 60;
 window.addEventListener("DOMContentLoaded",function() {
   scene = document.querySelector("a-scene");
   time_text = document.getElementById("time");
+  score_text= document.getElementById("score");
+
   // Challenge 4: Assign the variable to the <a-text> for displaying the score
 
   for(let i = 0;i < 10; i++){
@@ -23,6 +25,10 @@ window.addEventListener("DOMContentLoaded",function() {
   countdown();
   loop();
 })
+score_text.addEventListener("click",function(){
+ball.dis=true;
+
+})
 
 function countdown(){
   time_text.setAttribute("value",`Time: ${t}`);
@@ -32,7 +38,7 @@ function countdown(){
 
 function loop(){
   // Challenge 5:  Display the score in the HUD
-  
+
   for(let ball of balls){
     ball.move();
   }
