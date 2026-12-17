@@ -6,6 +6,7 @@ class scarecrow{
 
     this.obj = document.createElement("a-dodecahedron");
     this.obj.setAttribute("radius",0.5);
+    this.obj.setAttribute("color","#D2B55B");
     this.obj.setAttribute("position",{x:x,y:y,z:z});
     scene.append(this.obj);
 
