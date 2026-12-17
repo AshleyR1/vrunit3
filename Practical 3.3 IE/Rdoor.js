@@ -5,8 +5,7 @@ class Rdoor{
     this.y = y;
     this.z = y;
 
-    this.obj = document.createElement("a-sphere");
-    this.obj.setAttribute("radius",0.5);
+    this.obj = document.createElement("a-box");
     this.obj.setAttribute("color","red");
     this.obj.setAttribute("position",{x:x,y:y,z:z});
     scene.append(this.obj);

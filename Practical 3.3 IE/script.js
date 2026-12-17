@@ -7,7 +7,7 @@ let maze = [
  "x--------x-----------------x-----------------------------------------ooooooo----x---------x",
  "x--------------------------x-----------------------------------------------x----x---------x",
  "x-----------ooooooooooooooox---------------ooooooooooooooooooooooooooooo---x----x----------",
- "x-----------x---------------------------------------------x------------x---x----x----------",
+ "x-----------x---------------------------------------------x------------x---x----x---r------",
  "x--------xoox---------------------------------------------x------------x---x----x----------",
  "x--------x--x----xoooooooooooooooooooooooooooooooooooooooox------------x---x----xooooooooox",
  "x--------x--x----x-------------------------x---------------------------x---x----x---------x",
@@ -51,9 +51,10 @@ let maze = [
    Add appropriate classes to use as objects in your map.  Choose characters to represent these objects and position them on the map.   In Challenge 5 and 6, you will generate the map using the character representation of the objects you chose to place in the world. Get Creative!
 */
 
-let scene;
+let scene,cat;
 
 window.addEventListener("DOMContentLoaded",function() {
+
   scene = document.querySelector("a-scene");
   for(let r = 0; r < maze.length; r++){
     /* Challenge 3
@@ -69,8 +70,37 @@ window.addEventListener("DOMContentLoaded",function() {
         new scarecrow(c,1,r);
       }else if(cols[c]=="o"){
         new wall(c,1,r)
+      }else if(cols[c]=="r"){
+        new Rdoor(c,1,r)
       }
 
   }
   }
 })
+
+window.addEventListener("DOMContentLoaded", function(){
+cat= document.getElementById("cat");
+cat.r=1;
+cat.dr=1;
+cat.addEventListener("mouseenter",function(){
+cat.rotate=true;})
+cat.addEventListener("mouseleave",function(){
+cat.rotate=false;
+  })
+loop();
+})
+
+
+function loop(){
+    if(cat.rotate){
+    cat.r += cat.dr;
+    cat.setAttribute("rotation",{x:0, y:0, z: cat.r});
+     window.requestAnimationFrame( loop );
+  }
+
+
+
+
+}
+
+
